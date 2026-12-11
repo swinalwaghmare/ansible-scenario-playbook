@@ -1,0 +1,23 @@
+- name: Web tier
+  hosts: web
+  tasks:
+    - name: Write web tier info
+      copy:
+        dest: /tmp/tier-info.txt
+        content: "tier=web host={{ inventory_hostname }} port={{ http_port }} env={{ env }}\n"
+
+- name: App tier
+  hosts: app
+  tasks:
+    - name: Write app tier info
+      copy:
+        dest: /tmp/tier-info.txt
+        content: "tier=app host={{ inventory_hostname }} port={{ app_port }} env={{ env }}\n"
+
+- name: DB tier
+  hosts: db
+  tasks:
+    - name: Write db tier info
+      copy:
+        dest: /tmp/tier-info.txt
+        content: "tier=db host={{ inventory_hostname }} port={{ db_port }} env={{ env }}\n"
