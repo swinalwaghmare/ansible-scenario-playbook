@@ -1,2 +1,3 @@
 ansible_user: ubuntu
-ansible_ssh_private_key_file: ~/.ssh/spider.
+ansible_ssh_private_key_file: ~/.ssh/spider.pem
+ansible_python_interpreter: /usr/bin/python3
