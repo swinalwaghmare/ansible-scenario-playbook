@@ -1,0 +1,14 @@
+- name: Install and start Nginx
+  hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Ensure nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
