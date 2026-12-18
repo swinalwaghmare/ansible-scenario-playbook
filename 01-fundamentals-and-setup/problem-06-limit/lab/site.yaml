@@ -1,0 +1,5 @@
+- name: Record that site.yaml ran
+  hosts: all
+  tasks:
+    - name: Append a log line
+      shell: echo "$(date +%T) ran on {{ inventory_hostname }}" >> /tmp/site-runs.log
